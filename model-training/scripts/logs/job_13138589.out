@@ -1,0 +1,584 @@
+Job started at: Sun Nov 16 23:10:18 EST 2025
+Running on node: gn-0006
+CUDA_VISIBLE_DEVICES = 0,1
+SLURM_JOB_GPUS = 0,2
+
+Sun Nov 16 23:10:18 2025       
++-----------------------------------------------------------------------------------------+
+| NVIDIA-SMI 575.51.03              Driver Version: 575.51.03      CUDA Version: 12.9     |
+|-----------------------------------------+------------------------+----------------------+
+| GPU  Name                 Persistence-M | Bus-Id          Disp.A | Volatile Uncorr. ECC |
+| Fan  Temp   Perf          Pwr:Usage/Cap |           Memory-Usage | GPU-Util  Compute M. |
+|                                         |                        |               MIG M. |
+|=========================================+========================+======================|
+|   0  Tesla V100-SXM2-16GB           On  |   00000000:61:00.0 Off |                    0 |
+| N/A   34C    P0             40W /  300W |       0MiB /  16384MiB |      0%      Default |
+|                                         |                        |                  N/A |
++-----------------------------------------+------------------------+----------------------+
+|   1  Tesla V100-SXM2-16GB           On  |   00000000:89:00.0 Off |                    0 |
+| N/A   32C    P0             39W /  300W |       0MiB /  16384MiB |      0%      Default |
+|                                         |                        |                  N/A |
++-----------------------------------------+------------------------+----------------------+
+                                                                                         
++-----------------------------------------------------------------------------------------+
+| Processes:                                                                              |
+|  GPU   GI   CI              PID   Type   Process name                        GPU Memory |
+|        ID   ID                                                               Usage      |
+|=========================================================================================|
+|  No running processes found                                                             |
++-----------------------------------------------------------------------------------------+
+
+======================================================================
+Training Configuration
+======================================================================
+  data_dir: ./imagenette2-320
+  num_classes: 10
+  batch_size: 128
+  epochs: 100
+  num_workers: 4
+  lr: 0.01
+  momentum: 0.9
+  weight_decay: 0.0005
+  pretrained: False
+  freeze_mode: None
+  print_freq: 20
+  log_dir: ./logs
+  checkpoint_dir: ./checkpoints
+  experiment_name: None
+  distributed: False
+  dist_backend: nccl
+======================================================================
+
+Using device: cuda
+World size: 1
+
+ImageNette dataset already exists at ./imagenette2-320
+Loading ImageNette dataset...
+Training samples: 9469
+Validation samples: 3925
+Batch size per GPU: 128
+Effective batch size: 128
+
+Creating AlexNet model...
+
+======================================================================
+MODEL STRUCTURE AND FREEZING STATUS
+======================================================================
+
+FEATURES (Convolutional Layers):
+  features[0] Conv2d: TRAINABLE ✓ (23,296 params)
+  features[3] Conv2d: TRAINABLE ✓ (307,392 params)
+  features[6] Conv2d: TRAINABLE ✓ (663,936 params)
+  features[8] Conv2d: TRAINABLE ✓ (884,992 params)
+  features[10] Conv2d: TRAINABLE ✓ (590,080 params)
+
+CLASSIFIER (Fully Connected Layers):
+  classifier[1] Linear: TRAINABLE ✓ (37,752,832 params)
+  classifier[4] Linear: TRAINABLE ✓ (16,781,312 params)
+  classifier[6] Linear: TRAINABLE ✓ (40,970 params)
+
+======================================================================
+Trainable parameters: 57,044,810
+Frozen parameters: 0
+Total parameters: 57,044,810
+Percentage trainable: 100.00%
+======================================================================
+
+[2025-11-16 23:10:49] Starting training...
+
+Starting training...
+
+Epoch [1][0/73]	Loss: 2.3040
+Epoch [1][20/73]	Loss: 2.3020
+Epoch [1][40/73]	Loss: 2.2977
+Epoch [1][60/73]	Loss: 2.2965
+Train Epoch 1: Loss: 2.2693, Acc: 0.1130, Time: 61.34s
+Validation: Loss: 2.2912, Top-1 Acc: 0.1190, Top-5 Acc: 0.5024
+Saved best model with accuracy: 0.1190
+
+Epoch [2][0/73]	Loss: 2.2827
+Epoch [2][20/73]	Loss: 2.2723
+Epoch [2][40/73]	Loss: 2.2251
+Epoch [2][60/73]	Loss: 2.1729
+Train Epoch 2: Loss: 2.2265, Acc: 0.1626, Time: 37.41s
+Validation: Loss: 2.1728, Top-1 Acc: 0.2209, Top-5 Acc: 0.6764
+Saved best model with accuracy: 0.2209
+
+Epoch [3][0/73]	Loss: 2.2051
+Epoch [3][20/73]	Loss: 2.1133
+Epoch [3][40/73]	Loss: 2.1031
+Epoch [3][60/73]	Loss: 2.0248
+Train Epoch 3: Loss: 2.0957, Acc: 0.2215, Time: 35.96s
+Validation: Loss: 2.0412, Top-1 Acc: 0.2510, Top-5 Acc: 0.7383
+Saved best model with accuracy: 0.2510
+
+Epoch [4][0/73]	Loss: 2.1603
+Epoch [4][20/73]	Loss: 2.1145
+Epoch [4][40/73]	Loss: 2.0233
+Epoch [4][60/73]	Loss: 2.0731
+Train Epoch 4: Loss: 2.0375, Acc: 0.2501, Time: 35.80s
+Validation: Loss: 1.9536, Top-1 Acc: 0.3124, Top-5 Acc: 0.7778
+Saved best model with accuracy: 0.3124
+
+Epoch [5][0/73]	Loss: 2.1473
+Epoch [5][20/73]	Loss: 1.9517
+Epoch [5][40/73]	Loss: 1.9367
+Epoch [5][60/73]	Loss: 1.8954
+Train Epoch 5: Loss: 1.8975, Acc: 0.3178, Time: 35.85s
+Validation: Loss: 1.7931, Top-1 Acc: 0.3855, Top-5 Acc: 0.8336
+Saved best model with accuracy: 0.3855
+
+Epoch [6][0/73]	Loss: 2.0218
+Epoch [6][20/73]	Loss: 1.7122
+Epoch [6][40/73]	Loss: 1.7910
+Epoch [6][60/73]	Loss: 1.7423
+Train Epoch 6: Loss: 1.7768, Acc: 0.3781, Time: 36.50s
+Validation: Loss: 1.5564, Top-1 Acc: 0.4757, Top-5 Acc: 0.9055
+Saved best model with accuracy: 0.4757
+
+Epoch [7][0/73]	Loss: 1.6909
+Epoch [7][20/73]	Loss: 1.6794
+Epoch [7][40/73]	Loss: 1.8374
+Epoch [7][60/73]	Loss: 1.9453
+Train Epoch 7: Loss: 1.7080, Acc: 0.4016, Time: 36.14s
+Validation: Loss: 1.4977, Top-1 Acc: 0.4894, Top-5 Acc: 0.9075
+Saved best model with accuracy: 0.4894
+
+Epoch [8][0/73]	Loss: 1.6560
+Epoch [8][20/73]	Loss: 1.5713
+Epoch [8][40/73]	Loss: 1.4737
+Epoch [8][60/73]	Loss: 1.7103
+Train Epoch 8: Loss: 1.6062, Acc: 0.4391, Time: 36.79s
+Validation: Loss: 1.4907, Top-1 Acc: 0.4961, Top-5 Acc: 0.9062
+Saved best model with accuracy: 0.4961
+
+Epoch [9][0/73]	Loss: 1.7322
+Epoch [9][20/73]	Loss: 1.5713
+Epoch [9][40/73]	Loss: 1.4969
+Epoch [9][60/73]	Loss: 1.4999
+Train Epoch 9: Loss: 1.5490, Acc: 0.4672, Time: 36.17s
+Validation: Loss: 1.3543, Top-1 Acc: 0.5493, Top-5 Acc: 0.9282
+Saved best model with accuracy: 0.5493
+
+Epoch [10][0/73]	Loss: 1.4097
+Epoch [10][20/73]	Loss: 1.6785
+Epoch [10][40/73]	Loss: 1.4702
+Epoch [10][60/73]	Loss: 1.4855
+Train Epoch 10: Loss: 1.4741, Acc: 0.4960, Time: 35.67s
+Validation: Loss: 1.2414, Top-1 Acc: 0.6013, Top-5 Acc: 0.9368
+Saved best model with accuracy: 0.6013
+
+Epoch [11][0/73]	Loss: 1.3119
+Epoch [11][20/73]	Loss: 1.2109
+Epoch [11][40/73]	Loss: 1.4887
+Epoch [11][60/73]	Loss: 1.1046
+Train Epoch 11: Loss: 1.4136, Acc: 0.5266, Time: 35.70s
+Validation: Loss: 1.2374, Top-1 Acc: 0.5911, Top-5 Acc: 0.9353
+Epoch [12][0/73]	Loss: 1.4732
+Epoch [12][20/73]	Loss: 1.4344
+Epoch [12][40/73]	Loss: 1.5581
+Epoch [12][60/73]	Loss: 1.2750
+Train Epoch 12: Loss: 1.3356, Acc: 0.5434, Time: 35.70s
+Validation: Loss: 1.1343, Top-1 Acc: 0.6339, Top-5 Acc: 0.9404
+Saved best model with accuracy: 0.6339
+
+Epoch [13][0/73]	Loss: 1.4041
+Epoch [13][20/73]	Loss: 1.5806
+Epoch [13][40/73]	Loss: 1.3379
+Epoch [13][60/73]	Loss: 1.3786
+Train Epoch 13: Loss: 1.3219, Acc: 0.5507, Time: 35.70s
+Validation: Loss: 1.0632, Top-1 Acc: 0.6568, Top-5 Acc: 0.9498
+Saved best model with accuracy: 0.6568
+
+Epoch [14][0/73]	Loss: 1.0542
+Epoch [14][20/73]	Loss: 1.3004
+Epoch [14][40/73]	Loss: 1.2883
+Epoch [14][60/73]	Loss: 1.2214
+Train Epoch 14: Loss: 1.2651, Acc: 0.5691, Time: 35.88s
+Validation: Loss: 1.1546, Top-1 Acc: 0.6084, Top-5 Acc: 0.9473
+Epoch [15][0/73]	Loss: 1.2930
+Epoch [15][20/73]	Loss: 1.0576
+Epoch [15][40/73]	Loss: 1.4006
+Epoch [15][60/73]	Loss: 1.3684
+Train Epoch 15: Loss: 1.2478, Acc: 0.5790, Time: 36.36s
+Validation: Loss: 1.0008, Top-1 Acc: 0.6639, Top-5 Acc: 0.9582
+Saved best model with accuracy: 0.6639
+
+Epoch [16][0/73]	Loss: 1.2918
+Epoch [16][20/73]	Loss: 1.3425
+Epoch [16][40/73]	Loss: 1.1110
+Epoch [16][60/73]	Loss: 1.2062
+Train Epoch 16: Loss: 1.2160, Acc: 0.5897, Time: 36.04s
+Validation: Loss: 1.0582, Top-1 Acc: 0.6639, Top-5 Acc: 0.9572
+Epoch [17][0/73]	Loss: 1.4193
+Epoch [17][20/73]	Loss: 1.1072
+Epoch [17][40/73]	Loss: 1.1799
+Epoch [17][60/73]	Loss: 1.0415
+Train Epoch 17: Loss: 1.1538, Acc: 0.6080, Time: 35.96s
+Validation: Loss: 1.0437, Top-1 Acc: 0.6617, Top-5 Acc: 0.9460
+Epoch [18][0/73]	Loss: 1.2320
+Epoch [18][20/73]	Loss: 1.1141
+Epoch [18][40/73]	Loss: 1.3684
+Epoch [18][60/73]	Loss: 1.2093
+Train Epoch 18: Loss: 1.1523, Acc: 0.6128, Time: 36.39s
+Validation: Loss: 0.8565, Top-1 Acc: 0.7223, Top-5 Acc: 0.9631
+Saved best model with accuracy: 0.7223
+
+Epoch [19][0/73]	Loss: 0.8950
+Epoch [19][20/73]	Loss: 1.0567
+Epoch [19][40/73]	Loss: 1.1324
+Epoch [19][60/73]	Loss: 0.9760
+Train Epoch 19: Loss: 1.1425, Acc: 0.6099, Time: 35.24s
+Validation: Loss: 0.8767, Top-1 Acc: 0.7167, Top-5 Acc: 0.9651
+Learning rate decayed to 0.001000
+Epoch [20][0/73]	Loss: 0.8304
+Epoch [20][20/73]	Loss: 1.0660
+Epoch [20][40/73]	Loss: 1.0363
+Epoch [20][60/73]	Loss: 1.1067
+Train Epoch 20: Loss: 0.9579, Acc: 0.6785, Time: 35.88s
+Validation: Loss: 0.7779, Top-1 Acc: 0.7508, Top-5 Acc: 0.9682
+Saved best model with accuracy: 0.7508
+
+Epoch [21][0/73]	Loss: 1.1076
+Epoch [21][20/73]	Loss: 1.0579
+Epoch [21][40/73]	Loss: 0.7443
+Epoch [21][60/73]	Loss: 0.7823
+Train Epoch 21: Loss: 0.9282, Acc: 0.6843, Time: 35.52s
+Validation: Loss: 0.7410, Top-1 Acc: 0.7679, Top-5 Acc: 0.9704
+Saved best model with accuracy: 0.7679
+
+Epoch [22][0/73]	Loss: 0.9429
+Epoch [22][20/73]	Loss: 1.1825
+Epoch [22][40/73]	Loss: 0.9555
+Epoch [22][60/73]	Loss: 0.7116
+Train Epoch 22: Loss: 0.9150, Acc: 0.6948, Time: 35.68s
+Validation: Loss: 0.7416, Top-1 Acc: 0.7597, Top-5 Acc: 0.9704
+Epoch [23][0/73]	Loss: 0.9374
+Epoch [23][20/73]	Loss: 0.8557
+Epoch [23][40/73]	Loss: 0.7457
+Epoch [23][60/73]	Loss: 0.8832
+Train Epoch 23: Loss: 0.9056, Acc: 0.6948, Time: 36.55s
+Validation: Loss: 0.7068, Top-1 Acc: 0.7730, Top-5 Acc: 0.9707
+Saved best model with accuracy: 0.7730
+
+Epoch [24][0/73]	Loss: 1.0300
+Epoch [24][20/73]	Loss: 0.8730
+Epoch [24][40/73]	Loss: 0.7666
+Epoch [24][60/73]	Loss: 0.9229
+Train Epoch 24: Loss: 0.8778, Acc: 0.7071, Time: 36.22s
+Validation: Loss: 0.7143, Top-1 Acc: 0.7697, Top-5 Acc: 0.9720
+Epoch [25][0/73]	Loss: 0.8342
+Epoch [25][20/73]	Loss: 0.8733
+Epoch [25][40/73]	Loss: 0.6446
+Epoch [25][60/73]	Loss: 0.6975
+Train Epoch 25: Loss: 0.8729, Acc: 0.7029, Time: 36.02s
+Validation: Loss: 0.7115, Top-1 Acc: 0.7753, Top-5 Acc: 0.9697
+Saved best model with accuracy: 0.7753
+
+Epoch [26][0/73]	Loss: 0.9975
+Epoch [26][20/73]	Loss: 0.8006
+Epoch [26][40/73]	Loss: 1.0775
+Epoch [26][60/73]	Loss: 0.8779
+Train Epoch 26: Loss: 0.8760, Acc: 0.7007, Time: 35.59s
+Validation: Loss: 0.7057, Top-1 Acc: 0.7738, Top-5 Acc: 0.9725
+Epoch [27][0/73]	Loss: 0.8141
+Epoch [27][20/73]	Loss: 0.8770
+Epoch [27][40/73]	Loss: 0.9264
+Epoch [27][60/73]	Loss: 0.8121
+Train Epoch 27: Loss: 0.8509, Acc: 0.7122, Time: 35.83s
+Validation: Loss: 0.7045, Top-1 Acc: 0.7699, Top-5 Acc: 0.9732
+Epoch [28][0/73]	Loss: 0.9038
+Epoch [28][20/73]	Loss: 0.9338
+Epoch [28][40/73]	Loss: 0.7326
+Epoch [28][60/73]	Loss: 0.8453
+Train Epoch 28: Loss: 0.8491, Acc: 0.7137, Time: 36.22s
+Validation: Loss: 0.6944, Top-1 Acc: 0.7761, Top-5 Acc: 0.9730
+Saved best model with accuracy: 0.7761
+
+Epoch [29][0/73]	Loss: 0.8239
+Epoch [29][20/73]	Loss: 0.7865
+Epoch [29][40/73]	Loss: 1.0127
+Epoch [29][60/73]	Loss: 0.8625
+Train Epoch 29: Loss: 0.8344, Acc: 0.7181, Time: 35.44s
+Validation: Loss: 0.6856, Top-1 Acc: 0.7789, Top-5 Acc: 0.9743
+Saved best model with accuracy: 0.7789
+
+Epoch [30][0/73]	Loss: 0.8772
+Epoch [30][20/73]	Loss: 0.8845
+Epoch [30][40/73]	Loss: 0.7504
+Epoch [30][60/73]	Loss: 0.7302
+Train Epoch 30: Loss: 0.8504, Acc: 0.7116, Time: 36.30s
+Validation: Loss: 0.7052, Top-1 Acc: 0.7730, Top-5 Acc: 0.9738
+Epoch [31][0/73]	Loss: 0.9567
+Epoch [31][20/73]	Loss: 0.9495
+Epoch [31][40/73]	Loss: 0.7853
+Epoch [31][60/73]	Loss: 0.8520
+Train Epoch 31: Loss: 0.8434, Acc: 0.7144, Time: 35.93s
+Validation: Loss: 0.6762, Top-1 Acc: 0.7819, Top-5 Acc: 0.9740
+Saved best model with accuracy: 0.7819
+
+Epoch [32][0/73]	Loss: 0.7871
+Epoch [32][20/73]	Loss: 0.8499
+Epoch [32][40/73]	Loss: 0.8617
+Epoch [32][60/73]	Loss: 0.6379
+Train Epoch 32: Loss: 0.8330, Acc: 0.7167, Time: 35.70s
+Validation: Loss: 0.6706, Top-1 Acc: 0.7822, Top-5 Acc: 0.9743
+Saved best model with accuracy: 0.7822
+
+Epoch [33][0/73]	Loss: 0.7102
+Epoch [33][20/73]	Loss: 0.7899
+Epoch [33][40/73]	Loss: 0.8775
+Epoch [33][60/73]	Loss: 0.9137
+Train Epoch 33: Loss: 0.8282, Acc: 0.7213, Time: 36.43s
+Validation: Loss: 0.6785, Top-1 Acc: 0.7822, Top-5 Acc: 0.9755
+Epoch [34][0/73]	Loss: 0.7844
+Epoch [34][20/73]	Loss: 0.8525
+Epoch [34][40/73]	Loss: 0.8552
+Epoch [34][60/73]	Loss: 0.8616
+Train Epoch 34: Loss: 0.8136, Acc: 0.7202, Time: 35.80s
+Validation: Loss: 0.6812, Top-1 Acc: 0.7862, Top-5 Acc: 0.9717
+Saved best model with accuracy: 0.7862
+
+Learning rate decayed to 0.000100
+Epoch [35][0/73]	Loss: 0.8959
+Epoch [35][20/73]	Loss: 0.8320
+Epoch [35][40/73]	Loss: 0.8878
+Epoch [35][60/73]	Loss: 0.7173
+Train Epoch 35: Loss: 0.8006, Acc: 0.7268, Time: 36.66s
+Validation: Loss: 0.6576, Top-1 Acc: 0.7893, Top-5 Acc: 0.9745
+Saved best model with accuracy: 0.7893
+
+Epoch [36][0/73]	Loss: 0.7310
+Epoch [36][20/73]	Loss: 0.8352
+Epoch [36][40/73]	Loss: 0.6805
+Epoch [36][60/73]	Loss: 0.8615
+Train Epoch 36: Loss: 0.7886, Acc: 0.7331, Time: 36.76s
+Validation: Loss: 0.6497, Top-1 Acc: 0.7903, Top-5 Acc: 0.9750
+Saved best model with accuracy: 0.7903
+
+Epoch [37][0/73]	Loss: 0.8475
+Epoch [37][20/73]	Loss: 0.9111
+Epoch [37][40/73]	Loss: 0.7137
+Epoch [37][60/73]	Loss: 0.7529
+Train Epoch 37: Loss: 0.7908, Acc: 0.7344, Time: 36.47s
+Validation: Loss: 0.6541, Top-1 Acc: 0.7908, Top-5 Acc: 0.9750
+Saved best model with accuracy: 0.7908
+
+Epoch [38][0/73]	Loss: 0.7195
+Epoch [38][20/73]	Loss: 0.7166
+Epoch [38][40/73]	Loss: 0.6714
+Epoch [38][60/73]	Loss: 0.8424
+Train Epoch 38: Loss: 0.7894, Acc: 0.7331, Time: 35.66s
+Validation: Loss: 0.6518, Top-1 Acc: 0.7929, Top-5 Acc: 0.9758
+Saved best model with accuracy: 0.7929
+
+Epoch [39][0/73]	Loss: 0.6545
+Epoch [39][20/73]	Loss: 0.8186
+Epoch [39][40/73]	Loss: 0.8235
+Epoch [39][60/73]	Loss: 0.9467
+Train Epoch 39: Loss: 0.7757, Acc: 0.7386, Time: 36.88s
+Validation: Loss: 0.6478, Top-1 Acc: 0.7903, Top-5 Acc: 0.9761
+Epoch [40][0/73]	Loss: 0.7726
+Epoch [40][20/73]	Loss: 0.7944
+Epoch [40][40/73]	Loss: 0.7767
+Epoch [40][60/73]	Loss: 0.5858
+Train Epoch 40: Loss: 0.7727, Acc: 0.7364, Time: 35.72s
+Validation: Loss: 0.6508, Top-1 Acc: 0.7906, Top-5 Acc: 0.9753
+Epoch [41][0/73]	Loss: 0.7464
+Epoch [41][20/73]	Loss: 0.8774
+Epoch [41][40/73]	Loss: 0.8281
+Epoch [41][60/73]	Loss: 0.8180
+Train Epoch 41: Loss: 0.7735, Acc: 0.7358, Time: 36.68s
+Validation: Loss: 0.6513, Top-1 Acc: 0.7918, Top-5 Acc: 0.9761
+Epoch [42][0/73]	Loss: 0.6684
+Epoch [42][20/73]	Loss: 0.8842
+Epoch [42][40/73]	Loss: 0.8556
+Epoch [42][60/73]	Loss: 0.8345
+Train Epoch 42: Loss: 0.7838, Acc: 0.7368, Time: 35.96s
+Validation: Loss: 0.6510, Top-1 Acc: 0.7901, Top-5 Acc: 0.9753
+Epoch [43][0/73]	Loss: 0.8199
+Epoch [43][20/73]	Loss: 0.6933
+Epoch [43][40/73]	Loss: 0.6184
+Epoch [43][60/73]	Loss: 0.9329
+Train Epoch 43: Loss: 0.7755, Acc: 0.7381, Time: 35.84s
+Validation: Loss: 0.6465, Top-1 Acc: 0.7921, Top-5 Acc: 0.9758
+Epoch [44][0/73]	Loss: 0.8041
+Epoch [44][20/73]	Loss: 0.7556
+Epoch [44][40/73]	Loss: 0.5392
+Epoch [44][60/73]	Loss: 0.7581
+Train Epoch 44: Loss: 0.7718, Acc: 0.7386, Time: 36.15s
+Validation: Loss: 0.6557, Top-1 Acc: 0.7888, Top-5 Acc: 0.9758
+Learning rate decayed to 0.000010
+Epoch [45][0/73]	Loss: 0.6039
+Epoch [45][20/73]	Loss: 0.8838
+Epoch [45][40/73]	Loss: 0.8569
+Epoch [45][60/73]	Loss: 0.9073
+Train Epoch 45: Loss: 0.7797, Acc: 0.7423, Time: 36.51s
+Validation: Loss: 0.6511, Top-1 Acc: 0.7926, Top-5 Acc: 0.9755
+Epoch [46][0/73]	Loss: 0.6528
+Epoch [46][20/73]	Loss: 0.6201
+Epoch [46][40/73]	Loss: 1.0516
+Epoch [46][60/73]	Loss: 0.8395
+Train Epoch 46: Loss: 0.7714, Acc: 0.7416, Time: 36.06s
+Validation: Loss: 0.6482, Top-1 Acc: 0.7918, Top-5 Acc: 0.9758
+Epoch [47][0/73]	Loss: 0.5373
+Epoch [47][20/73]	Loss: 0.7599
+Epoch [47][40/73]	Loss: 0.8152
+Epoch [47][60/73]	Loss: 0.8966
+Train Epoch 47: Loss: 0.7682, Acc: 0.7419, Time: 36.31s
+Validation: Loss: 0.6474, Top-1 Acc: 0.7926, Top-5 Acc: 0.9761
+Epoch [48][0/73]	Loss: 0.7089
+Epoch [48][20/73]	Loss: 0.6859
+Epoch [48][40/73]	Loss: 0.6801
+Epoch [48][60/73]	Loss: 0.8533
+Train Epoch 48: Loss: 0.7692, Acc: 0.7422, Time: 36.19s
+Validation: Loss: 0.6464, Top-1 Acc: 0.7924, Top-5 Acc: 0.9758
+Epoch [49][0/73]	Loss: 0.7882
+Epoch [49][20/73]	Loss: 0.8279
+Epoch [49][40/73]	Loss: 0.7892
+Epoch [49][60/73]	Loss: 0.6292
+Train Epoch 49: Loss: 0.7834, Acc: 0.7355, Time: 36.89s
+Validation: Loss: 0.6460, Top-1 Acc: 0.7929, Top-5 Acc: 0.9761
+Epoch [50][0/73]	Loss: 0.9103
+Epoch [50][20/73]	Loss: 0.7129
+Epoch [50][40/73]	Loss: 0.7870
+Epoch [50][60/73]	Loss: 0.9631
+Train Epoch 50: Loss: 0.7586, Acc: 0.7431, Time: 35.82s
+Validation: Loss: 0.6457, Top-1 Acc: 0.7924, Top-5 Acc: 0.9761
+Epoch [51][0/73]	Loss: 0.7966
+Epoch [51][20/73]	Loss: 0.9234
+Epoch [51][40/73]	Loss: 0.7054
+Epoch [51][60/73]	Loss: 0.8911
+Train Epoch 51: Loss: 0.7531, Acc: 0.7459, Time: 35.55s
+Validation: Loss: 0.6462, Top-1 Acc: 0.7916, Top-5 Acc: 0.9761
+Epoch [52][0/73]	Loss: 0.8397
+Epoch [52][20/73]	Loss: 0.6995
+Epoch [52][40/73]	Loss: 0.6007
+Epoch [52][60/73]	Loss: 0.8945
+Train Epoch 52: Loss: 0.7772, Acc: 0.7371, Time: 36.02s
+Validation: Loss: 0.6452, Top-1 Acc: 0.7918, Top-5 Acc: 0.9761
+Epoch [53][0/73]	Loss: 0.6701
+Epoch [53][20/73]	Loss: 0.7467
+Epoch [53][40/73]	Loss: 0.8499
+Epoch [53][60/73]	Loss: 0.7632
+Train Epoch 53: Loss: 0.7739, Acc: 0.7333, Time: 35.44s
+Validation: Loss: 0.6459, Top-1 Acc: 0.7924, Top-5 Acc: 0.9761
+Epoch [54][0/73]	Loss: 0.7851
+Epoch [54][20/73]	Loss: 0.8245
+Epoch [54][40/73]	Loss: 0.7761
+Epoch [54][60/73]	Loss: 0.7158
+Train Epoch 54: Loss: 0.7739, Acc: 0.7385, Time: 36.12s
+Validation: Loss: 0.6463, Top-1 Acc: 0.7934, Top-5 Acc: 0.9763
+Saved best model with accuracy: 0.7934
+
+Epoch [55][0/73]	Loss: 0.7359
+Epoch [55][20/73]	Loss: 0.9152
+Epoch [55][40/73]	Loss: 0.8539
+Epoch [55][60/73]	Loss: 0.7996
+Train Epoch 55: Loss: 0.7837, Acc: 0.7363, Time: 36.28s
+Validation: Loss: 0.6450, Top-1 Acc: 0.7921, Top-5 Acc: 0.9761
+Epoch [56][0/73]	Loss: 0.8068
+Epoch [56][20/73]	Loss: 0.9260
+Epoch [56][40/73]	Loss: 0.7664
+Epoch [56][60/73]	Loss: 0.8598
+Train Epoch 56: Loss: 0.7755, Acc: 0.7384, Time: 35.85s
+Validation: Loss: 0.6446, Top-1 Acc: 0.7941, Top-5 Acc: 0.9761
+Saved best model with accuracy: 0.7941
+
+Epoch [57][0/73]	Loss: 0.8985
+Epoch [57][20/73]	Loss: 0.7761
+Epoch [57][40/73]	Loss: 0.6988
+Epoch [57][60/73]	Loss: 0.8296
+Train Epoch 57: Loss: 0.7773, Acc: 0.7344, Time: 36.02s
+Validation: Loss: 0.6451, Top-1 Acc: 0.7924, Top-5 Acc: 0.9763
+Epoch [58][0/73]	Loss: 0.7776
+Epoch [58][20/73]	Loss: 0.9350
+Epoch [58][40/73]	Loss: 0.8739
+Epoch [58][60/73]	Loss: 0.7917
+Train Epoch 58: Loss: 0.7796, Acc: 0.7346, Time: 36.25s
+Validation: Loss: 0.6449, Top-1 Acc: 0.7926, Top-5 Acc: 0.9761
+Epoch [59][0/73]	Loss: 0.7332
+Epoch [59][20/73]	Loss: 0.7738
+Epoch [59][40/73]	Loss: 0.8216
+Epoch [59][60/73]	Loss: 0.8197
+Train Epoch 59: Loss: 0.7828, Acc: 0.7359, Time: 36.36s
+Validation: Loss: 0.6449, Top-1 Acc: 0.7941, Top-5 Acc: 0.9763
+Epoch [60][0/73]	Loss: 0.7614
+Epoch [60][20/73]	Loss: 0.7195
+Epoch [60][40/73]	Loss: 0.8194
+Epoch [60][60/73]	Loss: 0.7453
+Train Epoch 60: Loss: 0.7723, Acc: 0.7393, Time: 36.40s
+Validation: Loss: 0.6439, Top-1 Acc: 0.7949, Top-5 Acc: 0.9761
+Saved best model with accuracy: 0.7949
+
+Epoch [61][0/73]	Loss: 0.7344
+Epoch [61][20/73]	Loss: 1.0596
+Epoch [61][40/73]	Loss: 0.6944
+Epoch [61][60/73]	Loss: 0.7770
+Train Epoch 61: Loss: 0.7790, Acc: 0.7380, Time: 35.99s
+Validation: Loss: 0.6444, Top-1 Acc: 0.7934, Top-5 Acc: 0.9763
+Epoch [62][0/73]	Loss: 0.9115
+Epoch [62][20/73]	Loss: 0.8652
+Epoch [62][40/73]	Loss: 0.5645
+Epoch [62][60/73]	Loss: 0.7190
+Train Epoch 62: Loss: 0.7621, Acc: 0.7434, Time: 35.90s
+Validation: Loss: 0.6442, Top-1 Acc: 0.7936, Top-5 Acc: 0.9761
+Epoch [63][0/73]	Loss: 0.7791
+Epoch [63][20/73]	Loss: 0.8450
+Epoch [63][40/73]	Loss: 0.8061
+Epoch [63][60/73]	Loss: 0.8087
+Train Epoch 63: Loss: 0.7597, Acc: 0.7412, Time: 36.89s
+Validation: Loss: 0.6449, Top-1 Acc: 0.7939, Top-5 Acc: 0.9763
+Epoch [64][0/73]	Loss: 0.8177
+Epoch [64][20/73]	Loss: 0.6632
+Epoch [64][40/73]	Loss: 0.8845
+Epoch [64][60/73]	Loss: 0.7232
+Train Epoch 64: Loss: 0.7814, Acc: 0.7350, Time: 35.88s
+Validation: Loss: 0.6440, Top-1 Acc: 0.7934, Top-5 Acc: 0.9763
+Epoch [65][0/73]	Loss: 0.7492
+Epoch [65][20/73]	Loss: 0.7795
+Epoch [65][40/73]	Loss: 0.8979
+Epoch [65][60/73]	Loss: 0.6806
+Train Epoch 65: Loss: 0.7694, Acc: 0.7371, Time: 37.06s
+Validation: Loss: 0.6441, Top-1 Acc: 0.7934, Top-5 Acc: 0.9763
+Epoch [66][0/73]	Loss: 0.9866
+Epoch [66][20/73]	Loss: 0.8671
+Epoch [66][40/73]	Loss: 0.5989
+Epoch [66][60/73]	Loss: 0.8785
+Train Epoch 66: Loss: 0.7789, Acc: 0.7390, Time: 36.06s
+Validation: Loss: 0.6446, Top-1 Acc: 0.7931, Top-5 Acc: 0.9763
+Epoch [67][0/73]	Loss: 0.8843
+Epoch [67][20/73]	Loss: 0.8472
+Epoch [67][40/73]	Loss: 0.7686
+Epoch [67][60/73]	Loss: 0.7578
+Train Epoch 67: Loss: 0.7817, Acc: 0.7338, Time: 35.80s
+Validation: Loss: 0.6457, Top-1 Acc: 0.7934, Top-5 Acc: 0.9761
+Epoch [68][0/73]	Loss: 0.7612
+Epoch [68][20/73]	Loss: 0.7573
+Epoch [68][40/73]	Loss: 0.8051
+Epoch [68][60/73]	Loss: 0.6819
+Train Epoch 68: Loss: 0.7671, Acc: 0.7427, Time: 35.71s
+Validation: Loss: 0.6448, Top-1 Acc: 0.7939, Top-5 Acc: 0.9763
+Epoch [69][0/73]	Loss: 0.7689
+Epoch [69][20/73]	Loss: 0.9222
+Epoch [69][40/73]	Loss: 0.7880
+Epoch [69][60/73]	Loss: 0.6925
+Train Epoch 69: Loss: 0.7820, Acc: 0.7391, Time: 36.21s
+Validation: Loss: 0.6436, Top-1 Acc: 0.7946, Top-5 Acc: 0.9763
+Epoch [70][0/73]	Loss: 0.7093
+Epoch [70][20/73]	Loss: 0.7986
+Epoch [70][40/73]	Loss: 0.6888
+Epoch [70][60/73]	Loss: 0.8507
+Train Epoch 70: Loss: 0.7730, Acc: 0.7358, Time: 36.57s
+Validation: Loss: 0.6440, Top-1 Acc: 0.7944, Top-5 Acc: 0.9761
+Epoch [71][0/73]	Loss: 0.9559
+Epoch [71][20/73]	Loss: 0.8881
+Epoch [71][40/73]	Loss: 0.7773
+Epoch [71][60/73]	Loss: 0.7887
+Train Epoch 71: Loss: 0.7830, Acc: 0.7325, Time: 36.02s
+Validation: Loss: 0.6434, Top-1 Acc: 0.7944, Top-5 Acc: 0.9763
+Epoch [72][0/73]	Loss: 0.8651
+Epoch [72][20/73]	Loss: 0.9002
+Epoch [72][40/73]	Loss: 0.8312
+Epoch [72][60/73]	Loss: 0.9374
+Train Epoch 72: Loss: 0.7876, Acc: 0.7377, Time: 35.64s

@@ -1,0 +1,6 @@
+Loading anaconda3/gpu/2025.06
+  Loading requirement: cuda/12.6 gcc/9.3.0
+Traceback (most recent call last):
+  File "/gpfs/data/helab/jp7477/gestalt-DNN-project/scripts/train.py", line 22, in <module>
+    import torch
+ModuleNotFoundError: No module named 'torch'
